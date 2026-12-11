@@ -1,0 +1,20 @@
+## Intent & Decisions
+Restore the Beam fallback for a direct top-level reasoning_effort="none" when the caller suppresses the default instruction. Preserve the template's handling of explicitly supplied arguments.
+
+## Actions & Verification
+The renderer regression test first returned the Beam template error on cf40896b. The same test passed with the fix. The complete renderer suite passed 429 tests with three ignored. All-target renderer Clippy and workspace formatting exited 0.
+
+## Errors & Mistakes
+None.
+
+## Attempts & Outcomes
+The test template rejects unsupported labels before rendering the instruction. Checking the entire resulting prompt also verifies that user text resembling the template instruction stays intact.
+
+## Findings & Constraints
+The stock Beam template uses a numeric default of 512. A top-level "none" from a direct caller must not revive the default instruction when its emission is disabled. An explicit template argument with the same string still reaches template validation.
+
+## Relevant Files & Commits
+27ee90bd introduced EffortTemplate. The preceding commit on this branch covers the Kimi formatter. renderer/README.md describes the public default-effort option and links the reference templates.
+
+## Open Questions
+None.
