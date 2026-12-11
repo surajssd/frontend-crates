@@ -1,0 +1,20 @@
+## Intent & Decisions
+Restore the configured Kimi K3 and K3.1 fallback for direct OpenAI-style reasoning effort. Keep the four non-native API grades distinct from arbitrary invalid strings. Preserve explicit template arguments for model validation.
+
+## Actions & Verification
+Applied the integration test changes to cf40896b before the implementation. The Kimi and Beam cases failed while three existing effort cases passed. All five passed with both formatter fixes. The complete renderer suite passed 429 tests with three ignored on the final branch. All-target renderer Clippy and workspace formatting exited 0.
+
+## Errors & Mistakes
+The initial test-only patch used a diff without Git's a/ and b/ prefixes and did not apply. Regenerating with explicit prefixes applied the intended single test file.
+
+## Attempts & Outcomes
+Used the same formatter interface for K3 and K3.1 and compared each non-native grade with omitted effort under both default settings.
+
+## Findings & Constraints
+A direct caller can supply reasoning_effort without copying it into template arguments. A supplied Kimi thinking_effort or reasoning_effort template value still has its own validation semantics.
+
+## Relevant Files & Commits
+27ee90bd introduced optional default effort. renderer/src/lib.rs defines the request trait. renderer/tests/generation_state.rs constructs a request where the effort field and template arguments vary independently.
+
+## Open Questions
+None.
