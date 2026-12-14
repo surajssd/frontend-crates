@@ -1,0 +1,20 @@
+## Intent & Decisions
+Address the review of PR #820. Preserve Kimi's invalid-request behavior for selected none and minimal. Only top-level medium and xhigh follow the same resolver as omitted effort. Document the difference between direct fields and explicit template inputs for Kimi and Beam.
+
+## Actions & Verification
+Reproduced both Kimi review findings on bb99fbef. Six focused tests passed on the revised commit, and the renderer suite passed 430 tests with three ignored. Ran the public Beam template with the direct renderer on the PR base and the revised commit. The base rejected direct none at template line 300. The revised prompt equaled omitted effort byte for byte. Explicit template none still raised the template error. The regenerated Latest report loaded over HTTP with Beam and Kimi visible and zero browser errors.
+
+## Errors & Mistakes
+An intermediate rerun shared a Cargo target directory across base and candidate worktrees and reported the base behavior for the candidate. Repeated the candidate checks in a new target directory against a clean checkout of the exact commit. A reused Python environment failed to import PyYAML correctly. A fresh environment passed the dependency import check.
+
+## Attempts & Outcomes
+Kept the reduced Beam validation fixture to avoid vendoring the template. Verified the full pinned template separately with the same request interface. Chose the reviewer's option to keep Kimi's existing validation for none and minimal.
+
+## Findings & Constraints
+Kimi distinguishes an absent thinking_effort template key from a present null. Discard the selected top-level grades before template precedence so omission is equivalent in both cases. Beam's string-label whitelist and error appear in the public template at revision 877a5d6973c6ae6a55335483002c06717662d23c, lines 286 through 301.
+
+## Relevant Files & Commits
+27ee90bd introduced the default-effort option. bb99fbef is the reviewed head that reproduces the two Kimi issues. renderer/src/template/effort.rs implements Beam's direct-field handling.
+
+## Open Questions
+None.
