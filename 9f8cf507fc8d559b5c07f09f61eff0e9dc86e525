@@ -1,0 +1,20 @@
+## Intent & Decisions
+Keep repeated Inkling calls and their results paired in native and Jinja prompts. Limit the change to complete, unambiguous groups with repeated function names.
+
+## Actions & Verification
+Reproduced reversed prompt output with only the regression test on 7a17c116. On the signed candidate, the focused test passed and the renderer suite passed 475 tests with 3 ignored and 0 failures. Formatting and Clippy exited 0. Cargo warned about an unused workspace dependency.
+
+## Errors & Mistakes
+The first build lacked CMake. Supplying it through a temporary uv environment resolved the build dependency. A container mounted at the worktree root could not resolve the linked Git directory for report generation. A standalone shallow checkout of the signed commit resolved this.
+
+## Attempts & Outcomes
+Both the native prompt and a minimal Jinja template produced the second result first before the fix. The report publisher uses Linux renameat2 and expects signed C characters, so the report build ran on Linux x86_64.
+
+## Findings & Constraints
+The wire format carries function names without IDs. Equal counts and removal of each ID from the results map require a one-to-one match before moving any result. The renderer leaves non-text tool parts in place to preserve media order.
+
+## Relevant Files & Commits
+7a17c116 is the base used for reproduction. renderer/src/template/tool_result_order.rs handles GLM media ordering under different matching rules.
+
+## Open Questions
+None
